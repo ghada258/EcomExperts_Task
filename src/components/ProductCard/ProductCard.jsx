@@ -3,8 +3,9 @@ import Cam from "../../assets/images/cam.svg";
 import ProductColor from "../ProductColor/ProductColor";
 import QuantitySelector from "../QuantitySelector/QuantitySelector";
 
-const ProductCard = ({ isSelected, onClick }) => {
-      const [selectedColor, setSelectedColor] = useState("White");
+const ProductCard = ({ product, isSelected, onClick }) => {
+      const [selectedVariant, setSelectedVariant] = useState(0);
+      const currentVariant = product.variants?.[selectedVariant];
   return (
     <>
                 <div
@@ -16,18 +17,21 @@ const ProductCard = ({ isSelected, onClick }) => {
                 }`}
                 >       
                  <div className="flex flex-col items-start">
-          <div className=" font-semibold text-white px-1.5 py-0.5 text-xs bg-[#4E2FD2] rounded-[10px] flex justify-center items-center">
-            Save 22%
-          </div>
+            {product.badge && (
+                      <div className=" font-semibold text-white px-1.5 py-0.5 text-xs bg-[#4E2FD2] rounded-[10px] flex justify-center items-center">
+                {product.badge}
+            </div>
+            )}
+         
           <div>
-            <img src={Cam} alt="Collapse" className="w-[101px] h-[137px] " />
+            <img src={product.image} alt="Collapse" className="w-[101px] h-[137px] " />
           </div>
         </div>
         <div className="flex flex-col gap-2.5">
           <div className="flex flex-col gap-2">
-            <span className="font-semibold text-[#1F1F1F]">Wyze Cam v4</span>
+            <span className="font-semibold text-[#1F1F1F]">{product.name}</span>
             <span className="font-semibold text-xs text-[#1F1F1FBF]">
-              The clearest Wyze Cam ever made.{" "}
+              {product.description}
               <a href="#" className="text-[#0000EE] underline font-semibold">
                 Learn More
               </a>{" "}
@@ -35,30 +39,32 @@ const ProductCard = ({ isSelected, onClick }) => {
           </div>
 
           <div className="flex items-center gap-1.5">
-              <ProductColor
-                color="White"
-                isSelected={selectedColor === "White"}
-                onClick={() => setSelectedColor("White")}
-            />
-
-            <ProductColor
-                color="Black"
-                isSelected={selectedColor === "Black"}
-                onClick={() => setSelectedColor("Black")}
-            />
-
-            <ProductColor
-                color="Gray"
-                isSelected={selectedColor === "Gray"}
-                onClick={() => setSelectedColor("Gray")}
-            />
+              {product.variants?.length > 0 &&
+               product.variants.map((variant, index) => (
+                <ProductColor
+                    key={variant.color}
+                    color={variant.color}
+                    isSelected={selectedVariant === index}
+                    onClick={() => setSelectedVariant(index)}
+                />
+            ))
+               
+            }
           </div>
 
           <div className="flex justify-between items-center">
-              <QuantitySelector />
+              <QuantitySelector
+                    count={currentVariant.quantity}
+                    onIncrease={increaseQuantity}
+                    onDecrease={decreaseQuantity}
+                />
                  <div className="text-right font-normal">
-                    <p className="text-[#D8392B] line-through ">$35.98</p>
-                    <p className=" text-[#575757]">$27.98</p>
+                    {product.oldPrice && (
+                        <p className="line-through text-[#D8392B] ">
+                            ${product.oldPrice}
+                        </p>
+                    )}
+                    <p className=" text-[#575757]">${product.price}</p>
                 </div>
           </div>
         </div>

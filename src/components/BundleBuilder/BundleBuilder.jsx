@@ -5,6 +5,7 @@ import Plan from "../../assets/icons/plan_logo.svg";
 import Sensor from "../../assets/icons/sensor_logo.svg";
 import ExtraProtection from "../../assets/icons/protection_logo.svg";
 import ProductCard from '../ProductCard/ProductCard';
+import { products } from "../../data/products";
 
 const BundleBuilder = () => {
     const [openStep, setOpenStep] = useState(1);
@@ -16,8 +17,9 @@ const BundleBuilder = () => {
         }
      };
 
-     const products = [1, 2, 3, 4, 5];
+       
      const [selectedCards, setSelectedCards] = useState([]);
+     const [productsData, setProductsData] = useState(products);
 
      const handleSelectCard = (id) => {
     setSelectedCards((prev) =>
@@ -48,10 +50,11 @@ const BundleBuilder = () => {
                             key={product.id}
                             className={isLastOdd ? "col-span-2 flex justify-center" : ""}
                         >
-                             <ProductCard
-                                isSelected={selectedCards.includes(product)}
-                                onClick={() => handleSelectCard(product)}
-                                />
+                            <ProductCard
+                                product={product}
+                                isSelected={selectedCards.includes(product.id)}
+                                onClick={() => handleSelectCard(product.id)}
+                            />
                         </div>
                         );
                     })}

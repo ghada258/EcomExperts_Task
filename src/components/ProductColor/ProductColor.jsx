@@ -4,7 +4,10 @@ import Cam from "../../assets/images/cam.svg";
 const ProductColor = ({ color, isSelected, onClick }) => {
   return (
     <div
-      onClick={onClick}
+        onClick={(e) => {
+            e.stopPropagation();
+            onClick();
+            }}
       className={`flex items-center justify-center w-16 rounded-xs px-[3px] py-[1px] cursor-pointer border transition-colors ${
         isSelected
           ? "border-[#0AA288] bg-[#1DF0BB0A]"
