@@ -13,14 +13,14 @@ const BundleBuilder = () => {
         } else {
             setOpenStep(step); 
         }
-        };
+     };
 
   return (
    <>
-     <div className='bg-[#EDF4FF] rounded-[10px] p-[15px] w-[768px]'>
+     <div className='flex flex-col rounded-[10px]  w-[768px]'>
         <Accordion step={1}
             title="Choose your cameras"
-            icon={<img src={Camera} alt="Camera" className="w-6 h-6" />}
+            icon={<img src={Camera} alt="Camera" className="w-6.5 h-6.5" />}
             isOpen={openStep === 1}
             onToggle={() => handleToggle(1)}
             selectedCount={2}
@@ -30,7 +30,7 @@ const BundleBuilder = () => {
         <Accordion
             step={2}
             title="Choose your plan"
-            icon={<img src={Plan} alt="Plan" className="w-6 h-6" />}
+            icon={<img src={Plan} alt="Plan" className="w-6.5 h-6.5" />}
             isOpen={openStep === 2}
             onToggle={() => handleToggle(2)}
             selectedCount={1}
@@ -41,7 +41,7 @@ const BundleBuilder = () => {
             <Accordion
                 step={3}
                 title="Choose your sensors"
-                icon={<img src={Sensor} alt="Sensor" className="w-6 h-6" />}
+                icon={<img src={Sensor} alt="Sensor" className="w-6.5 h-6.5" />}
                 isOpen={openStep === 3}
                 onToggle={() => handleToggle(3)}
                 selectedCount={3}
@@ -52,7 +52,7 @@ const BundleBuilder = () => {
             <Accordion
                 step={4}
                 title="Add extra protection"
-                icon={<img src={ExtraProtection} alt="Protection" className="w-6 h-6" />}
+                icon={<img src={ExtraProtection} alt="Protection" className="w-6.5 h-6.5" />}
                 isOpen={openStep === 4}
                 onToggle={() => handleToggle(4)}
                 selectedCount={0}

@@ -1,7 +1,6 @@
-import React from 'react'
+import React from "react";
 import ArrowUp from "../../assets/icons/up_arrow.svg";
 import ArrowDown from "../../assets/icons/down_arrow.svg";
-
 
 const Accordion = ({
   step,
@@ -12,65 +11,50 @@ const Accordion = ({
   onToggle,
   selectedCount = 0,
 }) => {
-    
   return (
-     <div className="rounded-[10px]">
-
+    <div className={`pt-4 ${
+        isOpen ? "bg-[#EDF4FF] rounded-[10px] mt-1" : "bg-white "
+      }`} >
       <button
         onClick={onToggle}
         className="w-full flex items-center justify-between"
       >
-        <div className="flex w-full flex-col gap-4">
-
-          <div className='flex border-b  items-start'>
-                <p className="text-xs text-[#484848] uppercase">
-                Step {step} of 4
-                </p>
-            </div>
-
-            <div className='flex justify-between items-center'>
-             <div className="flex items-center justify-center gap-2">
-              <span>{icon}</span>
-              <span className="font-semibold text-[22px]">{title}</span>
-            </div>
-
-             <div className="flex items-center gap-2">
-
-          {isOpen && (
-            <span className='text-[#4E2FD2]'>{selectedCount} selected</span>
-          )}
-
-          <span>
-            {isOpen ? (
-            <img src={ArrowUp} alt="Collapse" className="w-3 h-3" />
-            ) : (
-            <img src={ArrowDown} alt="Expand" className="w-3 h-3" />
-            )}
-          </span>
-
-        </div>
-
-            </div>
-            
+        <div  className={`flex w-full flex-col ${
+        isOpen ? "border-0" : " border-b border-[#1F1F1F] "}`}>
+          <div className="flex border-b pb-[5px] items-start">
+            <p className="text-xs text-[#484848] px-[15px] uppercase">Step {step} of 4</p>
           </div>
 
-        
+          <div className="flex justify-between px-[15px] py-5 items-center">
+            <div className="flex items-center justify-center gap-2">
+              <span>{icon}</span>
+              <span className="font-semibold text-[22px] text-[#0B0D10] ">{title}</span>
+            </div>
 
-       
+            <div className="flex items-center gap-2">
+              {isOpen && (
+                <span className="text-[#4E2FD2]">{selectedCount} selected</span>
+              )}
+
+              <span>
+                {isOpen ? (
+                  <img src={ArrowUp} alt="Collapse" className="w-3 h-3" />
+                ) : (
+                  <img src={ArrowDown} alt="Expand" className="w-3 h-3" />
+                )}
+              </span>
+            </div>
+          </div>
+        </div>
       </button>
 
       {isOpen && (
         <>
-            <div className="p-6">
-            {children}
-            </div>
+          <div className="px-6">{children}</div>
         </>
-       
       )}
-
     </div>
-  )
-}
+  );
+};
 
-export default Accordion
-
+export default Accordion;
