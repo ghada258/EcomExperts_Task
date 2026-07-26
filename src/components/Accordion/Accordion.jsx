@@ -33,7 +33,7 @@ const Accordion = ({
 
             <div className="flex items-center gap-2">
               {isOpen && (
-                <span className="text-[#4E2FD2]">{selectedCount} selected</span>
+                <span className="text-[#4E2FD2] font-medium">{selectedCount} selected</span>
               )}
 
               <span>

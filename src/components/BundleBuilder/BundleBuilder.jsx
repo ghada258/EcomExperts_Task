@@ -4,6 +4,7 @@ import Camera from "../../assets/icons/camera_logo.svg";
 import Plan from "../../assets/icons/plan_logo.svg";
 import Sensor from "../../assets/icons/sensor_logo.svg";
 import ExtraProtection from "../../assets/icons/protection_logo.svg";
+import ProductCard from '../ProductCard/ProductCard';
 
 const BundleBuilder = () => {
     const [openStep, setOpenStep] = useState(1);
@@ -15,6 +16,17 @@ const BundleBuilder = () => {
         }
      };
 
+     const products = [1, 2, 3, 4, 5];
+     const [selectedCards, setSelectedCards] = useState([]);
+
+     const handleSelectCard = (id) => {
+    setSelectedCards((prev) =>
+        prev.includes(id)
+        ? prev.filter((item) => item !== id) 
+        : [...prev, id]
+    );
+    };
+
   return (
    <>
      <div className='flex flex-col rounded-[10px]  w-[768px]'>
@@ -25,8 +37,29 @@ const BundleBuilder = () => {
             onToggle={() => handleToggle(1)}
             selectedCount={2}
             >
-    
+
+                <div className='grid grid-cols-2 items-center justify-center gap-4'>
+                        {products.map((product, index) => {
+                        const isLastOdd =
+                        products.length % 2 !== 0 && index === products.length - 1;
+
+                        return (
+                        <div
+                            key={product.id}
+                            className={isLastOdd ? "col-span-2 flex justify-center" : ""}
+                        >
+                             <ProductCard
+                                isSelected={selectedCards.includes(product)}
+                                onClick={() => handleSelectCard(product)}
+                                />
+                        </div>
+                        );
+                    })}
+                </div>
+
+       
         </Accordion>
+
         <Accordion
             step={2}
             title="Choose your plan"
