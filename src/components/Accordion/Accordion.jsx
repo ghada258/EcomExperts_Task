@@ -17,7 +17,7 @@ const Accordion = ({
       }`} >
       <button
         onClick={onToggle}
-        className="w-full flex items-center justify-between"
+        className="w-full flex items-center justify-between cursor-pointer"
       >
         <div  className={`flex w-full flex-col ${
         isOpen ? "border-0" : " border-b border-[#1F1F1F] "}`}>
@@ -27,7 +27,7 @@ const Accordion = ({
 
           <div className="flex justify-between px-[15px] py-5 items-center">
             <div className="flex items-center justify-center gap-2">
-              <span>{icon}</span>
+              <span >{icon}</span>
               <span className="font-semibold text-[22px] text-[#0B0D10] ">{title}</span>
             </div>
 
@@ -40,7 +40,7 @@ const Accordion = ({
                 {isOpen ? (
                   <img src={ArrowUp} alt="Collapse" className="w-3 h-3" />
                 ) : (
-                  <img src={ArrowDown} alt="Expand" className="w-3 h-3" />
+                  <img src={ArrowDown} alt="Expand" className="w-3 h-3 " />
                 )}
               </span>
             </div>
