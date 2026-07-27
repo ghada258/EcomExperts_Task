@@ -7,54 +7,47 @@ import ExtraProtection from "../../assets/icons/protection_logo.svg";
 import ProductCard from '../ProductCard/ProductCard';
 import { products } from "../../data/products";
 
-const BundleBuilder = () => {
-    const [openStep, setOpenStep] = useState(1);
-    const handleToggle = (step) => {
-        if (openStep === step) {
-            setOpenStep(null); 
-        } else {
-            setOpenStep(step); 
-        }
-     };
+const BundleBuilder = ({ openStep,
+    handleToggle,
+    productsData,
+    handleSelectCard,
+    handleIncrease,
+    handleDecrease,
+    handleSelectVariant,}) => {
 
-       
-     const [selectedCards, setSelectedCards] = useState([]);
-     const [productsData, setProductsData] = useState(products);
-
-     const handleSelectCard = (id) => {
-    setSelectedCards((prev) =>
-        prev.includes(id)
-        ? prev.filter((item) => item !== id) 
-        : [...prev, id]
-    );
-    };
+        const selectedCount = productsData.filter((product) => product.selected).length;
 
   return (
    <>
-     <div className='flex flex-col rounded-[10px]  w-[768px]'>
+     <div className='flex flex-col rounded-[10px] w-full max-w-[768px] '>
         <Accordion step={1}
             title="Choose your cameras"
             icon={<img src={Camera} alt="Camera" className="w-6.5 h-6.5" />}
             isOpen={openStep === 1}
             onToggle={() => handleToggle(1)}
-            selectedCount={2}
+            selectedCount={selectedCount}
             >
 
                 <div className='grid grid-cols-2 items-center justify-center gap-4'>
-                        {products.map((product, index) => {
+                        {productsData.map((product, index) => {
                         const isLastOdd =
-                        products.length % 2 !== 0 && index === products.length - 1;
+                        productsData.length % 2 !== 0 && index === productsData.length - 1;
 
                         return (
                         <div
                             key={product.id}
-                            className={isLastOdd ? "col-span-2 flex justify-center" : ""}
+                            className={isLastOdd ? "col-span-2 flex h-full justify-center" : "h-full"}
                         >
-                            <ProductCard
-                                product={product}
-                                isSelected={selectedCards.includes(product.id)}
-                                onClick={() => handleSelectCard(product.id)}
-                            />
+                          <ProductCard
+                            product={product}
+                            isSelected={product.selected}
+                            onClick={() => handleSelectCard(product.id)}
+                            onIncrease={() => handleIncrease(product.id)}
+                            onDecrease={() => handleDecrease(product.id)}
+                            onSelectVariant={(index) =>
+                                handleSelectVariant(product.id, index)
+                            }
+                        />
                         </div>
                         );
                     })}
@@ -69,7 +62,7 @@ const BundleBuilder = () => {
             icon={<img src={Plan} alt="Plan" className="w-6.5 h-6.5" />}
             isOpen={openStep === 2}
             onToggle={() => handleToggle(2)}
-            selectedCount={1}
+            selectedCount={selectedCount}
         >
             <button>Next: Choose your sensors</button>
         </Accordion>
@@ -80,7 +73,7 @@ const BundleBuilder = () => {
                 icon={<img src={Sensor} alt="Sensor" className="w-6.5 h-6.5" />}
                 isOpen={openStep === 3}
                 onToggle={() => handleToggle(3)}
-                selectedCount={3}
+               selectedCount={selectedCount}
             >
                 <button>Next: Add extra protection</button>
             </Accordion>
@@ -91,7 +84,7 @@ const BundleBuilder = () => {
                 icon={<img src={ExtraProtection} alt="Protection" className="w-6.5 h-6.5" />}
                 isOpen={openStep === 4}
                 onToggle={() => handleToggle(4)}
-                selectedCount={0}
+                selectedCount={selectedCount}
             >
                 <button>Finish</button>
             </Accordion>

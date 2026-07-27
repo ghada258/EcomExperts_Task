@@ -1,60 +1,130 @@
 import Cam from "../assets/images/cam.svg";
+import cam3 from "../assets/images/cam3.svg";
+import cam4 from "../assets/images/cam4.svg";
+import cam5 from "../assets/images/cam5.svg";
+import cam1_1 from "../assets/images/Cam1_1.svg";
+import cam1_2 from "../assets/images/Cam1_2.svg";
+import cam1_3 from "../assets/images/Cam1_3.svg";
+import cam2_1 from "../assets/images/Cam2_1.svg";
+import cam2_2 from "../assets/images/Cam2_2.svg";
+import cam3_1 from "../assets/images/Cam3_1.svg";
+import cam3_2 from "../assets/images/Cam3_2.svg";
+import cam5_1 from "../assets/images/Cam5_1.svg";
+import cam5_2 from "../assets/images/Cam5_2.svg";
+
 
 export const products = [
   {
-  id: 1,
-  name: "Wyze Cam v4",
-  description: "The clearest Wyze Cam ever made.",
-  image: Cam,
-  badge: "Save 22%",
-  price: 27.98,
-  oldPrice: 35.98,
+    id: 1,
+    name: "Wyze Cam v4",
+    description: "The clearest Wyze Cam ever made.",
+    image: Cam,
+    badge: "Save 22%",
+    price: 27.98,
+    oldPrice: 35.98,
+    selected: false,
+    selectedVariant: 0,
+     variants: [
+      {
+        color: "White",
+        image: cam1_1,
+        quantity: 0,
+      },
+      {
+        color: "Grey",
+        image: cam1_2,
+        quantity: 0,
+      },
+      {
+        color: "Black",
+        image: cam1_3,
+        quantity: 0,
+      },
+    ],
+  },
 
-  variants: [
-    {
-      color: "White",
-      quantity: 0,
-    },
-    {
-      color: "Grey",
-      quantity: 0,
-    },
-    {
-      color: "Black",
-      quantity: 0,
-    },
-  ]
-}
-,
   {
     id: 2,
-    name: "Wyze Cam Floodlight",
-    description: "Smart outdoor security.",
+    name: "Wyze Cam Pan v3",
+    description: "360° pan and 180° tilt security camera.",
     image: Cam,
-
-    badge: null,
-
-    colors: [],
-
-    price: 69.99,
-    oldPrice: null,
-
-    quantity: 0,
+    badge: "Save 12%",
+    price: 34.98,
+    oldPrice: 39.98,
+    selected: false,
+    selectedVariant: 0,
+     variants: [
+      {
+        color: "White",
+         image: cam2_1,
+        quantity: 0,
+      },
+      {
+        color: "Black",
+         image: cam2_2,
+        quantity: 0,
+      },
+    ],
   },
 
   {
     id: 3,
-    name: "Video Doorbell Pro",
-    description: "Wireless doorbell.",
-    image: Cam,
+    name: "Wyze Cam Floodlight v2",
+    description: "2K floodlight camera with dual 160° wide-angle view for your garage.",
+    image: cam3,
+    badge: "Save 22%",
+    price: 69.98,
+    oldPrice: 89.98,
+    selected: false,
+    selectedVariant: 0,
+     variants: [
+      {
+        color: "White",
+         image: cam3_1,
+        quantity: 0,
+      },
+      {
+        color: "Black",
+         image: cam3_2,
+        quantity: 0,
+      },
+    ],
+  },
 
-    badge: "Save 10%",
+  {
+    id: 4,
+    name: "Wyze Duo Cam Doorbell",
+    description: "Two cameras. Two views. Double the porch protection.",
+    image: cam4,
+    badge: null,
+    price: 69.98,
+    oldPrice: null,
+    selected: false,
+    selectedVariant: 0,
+    variants: [],
+  },
 
-    colors: [],
-
-    price: 89.99,
-    oldPrice: 99.99,
-
-    quantity: 0,
+  {
+    id: 5,
+    name: "Wyze Battery Cam Pro",
+    description: "Protect anywhere. See everything in 2.5K HDR. No power outlet or electrician needed.",
+    image: cam5,
+    badge: null,
+    price: 89.98,
+    oldPrice: null,
+    selected: false,
+    selectedVariant: 0,
+   variants: [
+      {
+        color: "White",
+         image: cam5_1,
+        quantity: 0,
+      },
+      {
+        color: "Black",
+         image: cam5_2,
+        quantity: 0,
+      },
+    ],
   },
 ];

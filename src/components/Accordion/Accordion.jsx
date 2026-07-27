@@ -50,7 +50,7 @@ const Accordion = ({
 
       {isOpen && (
         <>
-          <div className="px-6">{children}</div>
+          <div className="px-4">{children}</div>
         </>
       )}
     </div>

@@ -1,12 +1,102 @@
+import { useState } from "react";
 import BundleBuilder from "./components/BundleBuilder/BundleBuilder"
 import ReviewPanel from "./components/ReviewPanel/ReviewPanel"
+import { products } from "./data/products";
 
 function App() {
+  const [openStep, setOpenStep] = useState(1);
+  const [productsData, setProductsData] = useState(products);
 
+    const handleToggle = (step) => {
+    setOpenStep((prev) => (prev === step ? null : step));
+  };
+
+  const handleSelectCard = (id) => {
+  setProductsData((prev) =>
+    prev.map((product) =>
+      product.id === id
+        ? {
+            ...product,
+            selected: !product.selected,
+          }
+        : product
+    )
+  );
+};
+
+  const handleSelectVariant = (productId, variantIndex) => {
+    setProductsData((prev) =>
+      prev.map((product) =>
+        product.id === productId
+          ? {
+              ...product,
+              selectedVariant: variantIndex,
+            }
+          : product
+      )
+    );
+  };
+
+const handleIncrease = (productId) => {
+  setProductsData((prev) =>
+    prev.map((product) => {
+      if (product.id !== productId) return product;
+
+      if (!product.selected) return product;
+
+      return {
+        ...product,
+        variants: product.variants.map((variant, index) =>
+          index === product.selectedVariant
+            ? {
+                ...variant,
+                quantity: variant.quantity + 1,
+              }
+            : variant
+        ),
+      };
+    })
+  );
+};
+
+const handleDecrease = (productId) => {
+  setProductsData((prev) =>
+    prev.map((product) => {
+      if (product.id !== productId) return product;
+
+      if (!product.selected) return product;
+
+      return {
+        ...product,
+        variants: product.variants.map((variant, index) =>
+          index === product.selectedVariant
+            ? {
+                ...variant,
+                quantity: Math.max(0, variant.quantity - 1),
+              }
+            : variant
+        ),
+      };
+    })
+  );
+}; 
+ 
   return (
-     <main className="flex my-12 mx-[122px]">
-     <BundleBuilder/>
-     <ReviewPanel/>
+     <main className="max-w-[1200px] mx-auto my-12 flex gap-6 px-4">
+       <BundleBuilder
+        openStep={openStep}
+        handleToggle={handleToggle}
+        productsData={productsData}
+        handleSelectCard={handleSelectCard}
+        handleIncrease={handleIncrease}
+        handleDecrease={handleDecrease}
+        handleSelectVariant={handleSelectVariant}
+      />
+
+      <ReviewPanel
+        // productsData={productsData}
+        // selectedCards={selectedCards}
+      />
     </main>
   )
 }

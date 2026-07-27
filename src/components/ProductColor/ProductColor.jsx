@@ -1,7 +1,6 @@
 import React from "react";
-import Cam from "../../assets/images/cam.svg";
 
-const ProductColor = ({ color, isSelected, onClick }) => {
+const ProductColor = ({image , color, isSelected, onClick }) => {
   return (
     <div
         onClick={(e) => {
@@ -14,7 +13,7 @@ const ProductColor = ({ color, isSelected, onClick }) => {
           : "border-[#CCCCCC] bg-white"
       }`}
     >
-      <img src={Cam} alt={color} className="w-7 h-7" />
+      <img src={image} alt={color} className="w-7 h-7" />
       <span className="text-[10px] text-[#1F1F1F] font-medium">{color}</span>
     </div>
   );
