@@ -1,4 +1,5 @@
 import Cam from "../assets/images/cam.svg";
+import cam2 from "../assets/images/cam_2.svg";
 import cam3 from "../assets/images/cam3.svg";
 import cam4 from "../assets/images/cam4.svg";
 import cam5 from "../assets/images/cam5.svg";
@@ -47,7 +48,7 @@ export const products = [
     id: 2,
     name: "Wyze Cam Pan v3",
     description: "360° pan and 180° tilt security camera.",
-    image: Cam,
+    image: cam2,
     badge: "Save 12%",
     price: 34.98,
     oldPrice: 39.98,
@@ -101,7 +102,9 @@ export const products = [
     oldPrice: null,
     selected: false,
     selectedVariant: 0,
+    quantity: 0,
     variants: [],
+  
   },
 
   {

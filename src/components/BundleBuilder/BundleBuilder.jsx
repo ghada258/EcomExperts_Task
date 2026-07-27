@@ -26,6 +26,8 @@ const BundleBuilder = ({ openStep,
             isOpen={openStep === 1}
             onToggle={() => handleToggle(1)}
             selectedCount={selectedCount}
+             buttonText="Next: Choose your plan"
+             onButtonClick={() => handleToggle(2)}
             >
 
                 <div className='grid grid-cols-2 items-center justify-center gap-4'>
@@ -42,9 +44,8 @@ const BundleBuilder = ({ openStep,
                             product={product}
                             isSelected={product.selected}
                             onClick={() => handleSelectCard(product.id)}
-                            onIncrease={() => handleIncrease(product.id)}
-                            onDecrease={() => handleDecrease(product.id)}
-                            onSelectVariant={(index) =>
+                            onIncrease={() => handleIncrease(product.id, product.selectedVariant)}
+                            onDecrease={() => handleDecrease(product.id, product.selectedVariant)}                            onSelectVariant={(index) =>
                                 handleSelectVariant(product.id, index)
                             }
                         />
@@ -63,8 +64,10 @@ const BundleBuilder = ({ openStep,
             isOpen={openStep === 2}
             onToggle={() => handleToggle(2)}
             selectedCount={selectedCount}
+             buttonText="Next: Choose your plan"
+             onButtonClick={() => handleToggle(3)}
         >
-            <button>Next: Choose your sensors</button>
+            
         </Accordion>
 
             <Accordion
@@ -74,8 +77,9 @@ const BundleBuilder = ({ openStep,
                 isOpen={openStep === 3}
                 onToggle={() => handleToggle(3)}
                selectedCount={selectedCount}
+                buttonText="Next: Choose your plan"
+               onButtonClick={() => handleToggle(4)}
             >
-                <button>Next: Add extra protection</button>
             </Accordion>
 
             <Accordion
@@ -85,8 +89,9 @@ const BundleBuilder = ({ openStep,
                 isOpen={openStep === 4}
                 onToggle={() => handleToggle(4)}
                 selectedCount={selectedCount}
+                 buttonText="Next: Choose your plan"
+                  onButtonClick={() => handleToggle(2)}
             >
-                <button>Finish</button>
             </Accordion>
                 
      </div>

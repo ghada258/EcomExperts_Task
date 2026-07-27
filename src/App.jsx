@@ -37,17 +37,21 @@ function App() {
     );
   };
 
-const handleIncrease = (productId) => {
-  setProductsData((prev) =>
-    prev.map((product) => {
+const handleIncrease = (productId, variantIndex) => {
+  setProductsData(prev =>
+    prev.map(product => {
       if (product.id !== productId) return product;
-
-      if (!product.selected) return product;
+        if (product.variants.length === 0) {
+        return {
+          ...product,
+          quantity: (product.quantity || 0) + 1,
+        };
+      }
 
       return {
         ...product,
         variants: product.variants.map((variant, index) =>
-          index === product.selectedVariant
+          index === variantIndex
             ? {
                 ...variant,
                 quantity: variant.quantity + 1,
@@ -59,17 +63,20 @@ const handleIncrease = (productId) => {
   );
 };
 
-const handleDecrease = (productId) => {
-  setProductsData((prev) =>
-    prev.map((product) => {
+const handleDecrease = (productId, variantIndex) => {
+  setProductsData(prev =>
+    prev.map(product => {
       if (product.id !== productId) return product;
-
-      if (!product.selected) return product;
-
+      if (product.variants.length === 0) {
+            return {
+              ...product,
+              quantity: Math.max(0, (product.quantity || 0) - 1),
+            };
+          }
       return {
         ...product,
         variants: product.variants.map((variant, index) =>
-          index === product.selectedVariant
+          index === variantIndex
             ? {
                 ...variant,
                 quantity: Math.max(0, variant.quantity - 1),
@@ -79,8 +86,7 @@ const handleDecrease = (productId) => {
       };
     })
   );
-}; 
- 
+};
   return (
      <main className="max-w-[1200px] mx-auto my-12 flex gap-6 px-4">
        <BundleBuilder
@@ -94,8 +100,9 @@ const handleDecrease = (productId) => {
       />
 
       <ReviewPanel
-        // productsData={productsData}
-        // selectedCards={selectedCards}
+        productsData={productsData}
+        handleIncrease={handleIncrease}
+        handleDecrease={handleDecrease}
       />
     </main>
   )
