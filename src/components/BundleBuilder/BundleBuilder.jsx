@@ -10,12 +10,17 @@ import { products } from "../../data/products";
 const BundleBuilder = ({ openStep,
     handleToggle,
     productsData,
-    handleSelectCard,
     handleIncrease,
     handleDecrease,
     handleSelectVariant,}) => {
 
-        const selectedCount = productsData.filter((product) => product.selected).length;
+    const selectedCount = productsData.cameras.filter(product => {
+    if (product.variants.length > 0) {
+        return product.variants.some(v => v.quantity > 0);
+    }
+
+    return product.quantity > 0;
+    }).length;
 
   return (
    <>
@@ -31,10 +36,13 @@ const BundleBuilder = ({ openStep,
             >
 
                 <div className='grid grid-cols-2 items-center justify-center gap-4'>
-                        {productsData.map((product, index) => {
+                        {productsData.cameras.map((product, index) => {
                         const isLastOdd =
-                        productsData.length % 2 !== 0 && index === productsData.length - 1;
-
+                        productsData.cameras.length % 2 !== 0 && index === productsData.cameras.length - 1;
+                           const isSelected =
+                                product.variants.length > 0
+                                    ? product.variants.some(v => v.quantity > 0)
+                                    : product.quantity > 0;
                         return (
                         <div
                             key={product.id}
@@ -42,8 +50,7 @@ const BundleBuilder = ({ openStep,
                         >
                           <ProductCard
                             product={product}
-                            isSelected={product.selected}
-                            onClick={() => handleSelectCard(product.id)}
+                            isSelected={isSelected}
                             onIncrease={() => handleIncrease(product.id, product.selectedVariant)}
                             onDecrease={() => handleDecrease(product.id, product.selectedVariant)}                            onSelectVariant={(index) =>
                                 handleSelectVariant(product.id, index)

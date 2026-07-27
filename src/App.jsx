@@ -11,81 +11,77 @@ function App() {
     setOpenStep((prev) => (prev === step ? null : step));
   };
 
-  const handleSelectCard = (id) => {
-  setProductsData((prev) =>
-    prev.map((product) =>
-      product.id === id
+
+const handleSelectVariant = (productId, variantIndex) => {
+  setProductsData((prev) => ({
+    ...prev,
+    cameras: prev.cameras.map((product) =>
+      product.id === productId
         ? {
             ...product,
-            selected: !product.selected,
+            selectedVariant: variantIndex,
           }
         : product
-    )
-  );
+    ),
+  }));
 };
 
-  const handleSelectVariant = (productId, variantIndex) => {
-    setProductsData((prev) =>
-      prev.map((product) =>
-        product.id === productId
-          ? {
-              ...product,
-              selectedVariant: variantIndex,
-            }
-          : product
-      )
-    );
-  };
-
 const handleIncrease = (productId, variantIndex) => {
-  setProductsData(prev =>
-    prev.map(product => {
-      if (product.id !== productId) return product;
-        if (product.variants.length === 0) {
-        return {
-          ...product,
-          quantity: (product.quantity || 0) + 1,
-        };
-      }
+  setProductsData(prev => ({
+  ...prev,
+  cameras: prev.cameras.map(product => {
+    if (product.id !== productId) return product;
 
+    if (product.variants.length === 0) {
       return {
         ...product,
-        variants: product.variants.map((variant, index) =>
-          index === variantIndex
-            ? {
-                ...variant,
-                quantity: variant.quantity + 1,
-              }
-            : variant
-        ),
+        quantity: (product.quantity || 0) + 1,
       };
-    })
-  );
+    }
+
+    return {
+      ...product,
+      variants: product.variants.map((variant, index) =>
+        index === variantIndex
+          ? {
+              ...variant,
+              quantity: variant.quantity + 1,
+            }
+          : variant
+      ),
+    };
+  }),
+}));
+  
 };
 
 const handleDecrease = (productId, variantIndex) => {
-  setProductsData(prev =>
-    prev.map(product => {
-      if (product.id !== productId) return product;
-      if (product.variants.length === 0) {
-            return {
-              ...product,
-              quantity: Math.max(0, (product.quantity || 0) - 1),
-            };
-          }
+ setProductsData(prev => ({
+  ...prev,
+  cameras: prev.cameras.map(product => {
+    if (product.id !== productId) return product;
+
+    if (product.variants.length === 0) {
       return {
         ...product,
-        variants: product.variants.map((variant, index) =>
-          index === variantIndex
-            ? {
-                ...variant,
-                quantity: Math.max(0, variant.quantity - 1),
-              }
-            : variant
-        ),
+        quantity: Math.max(0, (product.quantity || 0) - 1),
       };
-    })
-  );
+    }
+
+    return {
+      ...product,
+      variants: product.variants.map((variant, index) =>
+        index === variantIndex
+          ? {
+              ...variant,
+              quantity: Math.max(0, variant.quantity - 1),
+            }
+          : variant
+      ),
+    };
+  }),
+}));
+
 };
   return (
      <main className="max-w-[1200px] mx-auto my-12 flex gap-6 px-4">
@@ -93,7 +89,6 @@ const handleDecrease = (productId, variantIndex) => {
         openStep={openStep}
         handleToggle={handleToggle}
         productsData={productsData}
-        handleSelectCard={handleSelectCard}
         handleIncrease={handleIncrease}
         handleDecrease={handleDecrease}
         handleSelectVariant={handleSelectVariant}

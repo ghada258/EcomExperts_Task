@@ -8,7 +8,7 @@ const ReviewPanel = ({
   handleDecrease,
 }) => {
 
- const reviewItems = productsData.flatMap(product => {
+ const camersItems = productsData.cameras.flatMap(product => {
   if (product.variants.length === 0) {
     return product.quantity > 0
       ? [{
@@ -52,12 +52,29 @@ const ReviewPanel = ({
               matters most safe.
             </p>
           </div>
-          <ReviewSection
-                title="Cameras"
-                 reviewItems={reviewItems}
-                onIncrease={handleIncrease}
-                onDecrease={handleDecrease}
-              />
+       {camersItems.length > 0 && (
+  <>
+     <hr className="my-2 border-[#CED6DE]" />
+    <ReviewSection
+      title="Cameras"
+      reviewItems={camersItems}
+      onIncrease={handleIncrease}
+      onDecrease={handleDecrease}
+    />
+ 
+  </>
+)}
+
+{/* {sensorsItems.length > 0 && (
+  <>
+    <ReviewSection
+      title="Sensors"
+      reviewItems={sensorsItems}
+      onIncrease={handleIncrease}
+      onDecrease={handleDecrease}
+    />
+  </>
+)} */}
 
           {/* <ReviewSummary /> */}
         </div>

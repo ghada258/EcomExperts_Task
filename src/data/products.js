@@ -14,7 +14,8 @@ import cam5_1 from "../assets/images/Cam5_1.svg";
 import cam5_2 from "../assets/images/Cam5_2.svg";
 
 
-export const products = [
+export const products = { 
+ cameras: [
   {
     id: 1,
     name: "Wyze Cam v4",
@@ -23,7 +24,6 @@ export const products = [
     badge: "Save 22%",
     price: 27.98,
     oldPrice: 35.98,
-    selected: false,
     selectedVariant: 0,
      variants: [
       {
@@ -52,7 +52,6 @@ export const products = [
     badge: "Save 12%",
     price: 34.98,
     oldPrice: 39.98,
-    selected: false,
     selectedVariant: 0,
      variants: [
       {
@@ -76,7 +75,6 @@ export const products = [
     badge: "Save 22%",
     price: 69.98,
     oldPrice: 89.98,
-    selected: false,
     selectedVariant: 0,
      variants: [
       {
@@ -100,7 +98,6 @@ export const products = [
     badge: null,
     price: 69.98,
     oldPrice: null,
-    selected: false,
     selectedVariant: 0,
     quantity: 0,
     variants: [],
@@ -115,7 +112,6 @@ export const products = [
     badge: null,
     price: 89.98,
     oldPrice: null,
-    selected: false,
     selectedVariant: 0,
    variants: [
       {
@@ -130,4 +126,59 @@ export const products = [
       },
     ],
   },
-];
+],
+
+ sensors: [
+    {
+      id: 101,
+      name: "Entry Sensor",
+      description: "Detects doors and windows.",
+      image: null,
+      badge: null,
+      price: 19.99,
+      oldPrice: null,
+      quantity: 1,
+      variants: [],
+    },
+
+    {
+      id: 102,
+      name: "Motion Sensor",
+      description: "Detects movement.",
+      image: null,
+      badge: null,
+      price: 24.99,
+      oldPrice: null,
+      quantity: 0,
+      variants: [],
+    },
+  ],
+
+  accessories: [
+    {
+      id: 201,
+      name: "Home Monitoring Hub",
+      description: "The heart of your system.",
+      image: null,
+      badge: null,
+      price: 89.99,
+      oldPrice: null,
+      quantity: 1,
+      variants: [],
+    },
+  ],
+
+  plans: [
+    {
+      id: 301,
+      name: "Cam Unlimited Pro",
+      description: "Unlimited cloud recording.",
+      image: null,
+      badge: "Recommended",
+      price: 19.99,
+      oldPrice: 29.99,
+      quantity: 1,
+      variants: [],
+    },
+  ],
+};

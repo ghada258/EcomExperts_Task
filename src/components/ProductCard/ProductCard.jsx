@@ -6,7 +6,6 @@ import QuantitySelector from "../QuantitySelector/QuantitySelector";
 const ProductCard = ({
   product,
   isSelected,
-  onClick,
   onIncrease,
   onDecrease,
   onSelectVariant,
@@ -18,7 +17,6 @@ const ProductCard = ({
   return (
     <>
       <div
-        onClick={onClick}
         className={`bg-white flex gap-5 rounded-[10px] p-2  items-center border-2 cursor-pointer h-full ${
           isSelected ? "border-[#4E2FD2B2]" : "border-transparent"
         }`}
