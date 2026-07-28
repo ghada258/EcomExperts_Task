@@ -95,22 +95,26 @@ const handleSelectPlan = (planId) => {
 
 
   return (
-     <main className="max-w-[1200px] mx-auto items-start my-12 flex gap-6 px-4">
-       <BundleBuilder
-        openStep={openStep}
-        handleToggle={handleToggle}
-        productsData={productsData}
-        handleIncrease={handleIncrease}
-        handleDecrease={handleDecrease}
-        handleSelectVariant={handleSelectVariant}
-        handleSelectPlan={handleSelectPlan} 
-      />
+     <main className=" mx-10 my-12 grid grid-cols-1 lg:grid-cols-3 lg:mx-30 gap-8 items-start">
+        <div className="lg:col-span-2">
+        <BundleBuilder
+          openStep={openStep}
+          handleToggle={handleToggle}
+          productsData={productsData}
+          handleIncrease={handleIncrease}
+          handleDecrease={handleDecrease}
+          handleSelectVariant={handleSelectVariant}
+          handleSelectPlan={handleSelectPlan} 
+        />
+      </div>
 
+  <div className="lg:col-span-1">
       <ReviewPanel
         productsData={productsData}
         handleIncrease={handleIncrease}
         handleDecrease={handleDecrease}
       />
+      </div>
     </main>
   )
 }

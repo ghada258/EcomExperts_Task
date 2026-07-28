@@ -17,11 +17,11 @@ const ProductCard = ({
   return (
     <>
       <div
-        className={`bg-white flex gap-5 rounded-[10px] p-2  items-center border-2 cursor-pointer h-full ${
+        className={`bg-white flex flex-col gap-2 lg:flex-row lg:gap-5 rounded-[10px] p-2.5 justify-center items-center border-2 cursor-pointer h-full ${
           isSelected ? "border-[#4E2FD2B2]" : "border-transparent"
         }`}
       >
-        <div className="flex flex-col h-full ">
+        <div className="flex flex-col h-full">
           {product.badge && (
             <div className="font-semibold text-white px-1.5 py-0.5 text-xs bg-[#4E2FD2] rounded-[10px] self-start">
               {product.badge}
@@ -32,13 +32,13 @@ const ProductCard = ({
             <img
               src={product.image}
               alt={product.name}
-              className="w-25 h-25 object-contain"
+              className="w-18 h-18 lg:w-25 lg:h-25  object-contain"
             />
           </div>
         </div>
         <div className="flex flex-col max-w-[205px] gap-2.5">
           <div className="flex flex-col gap-1">
-            <span className="font-semibold text-[#1F1F1F]">{product.name}</span>
+            <span className="font-semibold text-[14px] lg:text-base text-[#1F1F1F]">{product.name}</span>
 
             <p className="text-xs font-medium text-[#1F1F1FBF] leading-[130%]">
               {product.description}{" "}
@@ -70,7 +70,7 @@ const ProductCard = ({
             <div className="flex flex-col items-end font-normal">
               {product.oldPrice && (
                 <span className="line-through text-[#D8392B]">
-                   ${product.oldPrice * product.quantity}
+                   ${product.oldPrice}
                 </span>
               )}
 

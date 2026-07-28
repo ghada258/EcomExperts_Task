@@ -2,6 +2,8 @@ import React from "react";
 import ReviewSummary from "../ReviewSummary/ReviewSummary";
 import ReviewSection from "../ReviewSection/ReviewSection";
 import PlanCard from "../PlanCard/PlanCard";
+import shipping from "../../assets/images/shipping.svg";
+
 
 const ReviewPanel = ({ productsData, handleIncrease, handleDecrease }) => {
   const getReviewItems = (products) => {
@@ -45,12 +47,14 @@ const ReviewPanel = ({ productsData, handleIncrease, handleDecrease }) => {
 );
   return (
     <>
-      <div className="bg-[#EDF4FF] px-[15px] rounded-[10px] pt-4 w-[399px] ">
-        <span className="text-xs text-[#484848] font-medium uppercase">
+      <div className="bg-[#EDF4FF] p-8 gap-[52px] lg:gap-0 grid grid-cols-2 lg:grid-cols-1 rounded-[10px] lg:p-4 ">
+
+      <div>
+        <span className="hidden lg:block text-xs text-[#484848] font-medium uppercase">
           review
         </span>
-        <div className="my-3">
-          <div className="flex flex-col gap-[5px] w-[340px]">
+       
+          <div className="flex flex-col lg:pt-5 gap-[5px] w-[340px]">
             <span className="text-[22px] text-[#1F1F1F] font-semibold">
               Your security system
             </span>
@@ -119,8 +123,33 @@ const ReviewPanel = ({ productsData, handleIncrease, handleDecrease }) => {
         </>
       )}
 
-          <ReviewSummary productsData={productsData}/>
+
+         <hr className="my-2 border-[#CED6DE]" />
+
+          <div className="flex justify-between items-center">
+            <div className="flex items-center gap-3">
+              <img
+                src={shipping}
+                className="w-[41px] h-[41px] p-1 bg-white rounded-[5px] object-contain"
+              />
+              <span className="font-[#0B0D10] font-medium text-sm">
+                Fast Shipping
+              </span>
+            </div>
+
+            <div className="text-right">
+              <p className="line-through text-[#6F7882] font-medium">$5.99</p>
+
+              <p className="text-[#4E2FD2] font-semibold">FREE</p>
+            </div>
+          </div>
         </div>
+
+        <div>
+            <ReviewSummary productsData={productsData}/>
+        </div>
+
+       
       </div>
     </>
   );

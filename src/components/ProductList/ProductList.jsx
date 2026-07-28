@@ -9,7 +9,7 @@ const ProductList = ({
   handleSelectVariant,
 }) => {
   return (
-    <div className="grid grid-cols-2 items-center justify-center gap-4">
+    <div className="grid grid-cols-5 lg:grid-cols-2 items-center justify-center gap-2 lg:gap-4 ">
       {products.map((product, index) => {
         const isLastOdd =
           products.length % 2 !== 0 && index === products.length - 1;

@@ -28,7 +28,7 @@ const BundleBuilder = ({
 
   return (
     <>
-      <div className="flex flex-col rounded-[10px] w-full max-w-[768px] ">
+      <div className="flex flex-col rounded-[10px] w-full">
         <Accordion
           step={1}
           title="Choose your cameras"
