@@ -9,6 +9,13 @@
 
 @font-face {
   font-family: "Gilroy";
+  src: url("./assets/fonts/Gilroy-RegularItalic.ttf") format("truetype");
+  font-weight: 400;
+  font-style: italic;
+}
+
+@font-face {
+  font-family: "Gilroy";
   src: url("./assets/fonts/Gilroy-Medium.ttf") format("truetype");
   font-weight: 500;
   font-style: normal;
@@ -18,6 +25,13 @@
   font-family: "Gilroy";
   src: url("./assets/fonts/Gilroy-SemiBold.ttf") format("truetype");
   font-weight: 600;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "Gilroy";
+  src: url("./assets/fonts/Gilroy-Bold.ttf") format("truetype");
+  font-weight: 700;
   font-style: normal;
 }
 

@@ -33,7 +33,7 @@ export const products = {
       {
         color: "White",
         image: cam1_1,
-        quantity: 0,
+        quantity: 1,
       },
       {
         color: "Grey",
@@ -54,14 +54,14 @@ export const products = {
     description: "360° pan and 180° tilt security camera.",
     image: cam2,
     badge: "Save 12%",
-    price: 34.98,
-    oldPrice: 39.98,
+    price: 23.99,
+    oldPrice: 28.99,
     selectedVariant: 0,
      variants: [
       {
         color: "White",
          image: cam2_1,
-        quantity: 0,
+        quantity: 2,
       },
       {
         color: "Black",
@@ -139,10 +139,10 @@ export const products = {
     description: "Detects motion instantly and triggers alerts to help protect your home.",
     image: sensor1,
     badge: null,
-    price: 59.98,
+    price: 29.99,
     oldPrice: null,
     selectedVariant: 0,
-    quantity: 0,
+    quantity: 2,
     variants: [],
   
   },
@@ -152,10 +152,10 @@ export const products = {
     description: "Connects and manages all Wyze Sense devices.",
     image: sensor2,
     badge: null,
-    price: "FREE",
+    price: 0,
     oldPrice: 29.92,
     selectedVariant: 0,
-    quantity: 0,
+    quantity: 1,
     variants: [],
   },
   ],
@@ -167,10 +167,10 @@ export const products = {
     description: "Store more recordings with reliable local storage.",
     image: accessories1,
     badge: null,
-    price: 41.96,
+    price: 20.98,
     oldPrice: null,
     selectedVariant: 0,
-    quantity: 0,
+    quantity: 2,
     variants: [],
   },
   ],
@@ -180,9 +180,9 @@ export const products = {
       id: 301,
       name: "Cam Unlimited",
       logo: wyzeLogo,
-      monthlyPrice: 9.99,
-      oldMonthlyPrice: 12.99,
-      selected: false,
+      price: 9.99,
+      oldPrice: 12.99,
+      selected: true,
   }
 ] 
 };

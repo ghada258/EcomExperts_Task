@@ -41,12 +41,12 @@ item,
         <div className="flex flex-col items-end">
           {item.oldPrice && (
             <span className="text-[#6F7882] line-through text-sm font-medium">
-              ${item.oldPrice}
+               ${item.oldPrice * item.quantity}
             </span>
           )}
 
           <span className="text-[#4E2FD2] font-semibold">
-             {item.price === "FREE" ? "FREE" : `$${item.price}`}
+             {item.price === 0 ? "FREE" : `${item.price * item.quantity}`}
           </span>
         </div>
 

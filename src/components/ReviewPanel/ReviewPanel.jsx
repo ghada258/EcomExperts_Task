@@ -114,12 +114,12 @@ const ReviewPanel = ({ productsData, handleIncrease, handleDecrease }) => {
               Plan
             </span>
 
-            <PlanCard plan={selectedPlan} />
+            <PlanCard plan={selectedPlan}  className="p-0 border-0 cursor-default"/>
           </div>
         </>
       )}
 
-          {/* <ReviewSummary /> */}
+          <ReviewSummary productsData={productsData}/>
         </div>
       </div>
     </>

@@ -83,11 +83,12 @@ const handleDecrease = (section, productId, variantIndex) => {
 };
 
 const handleSelectPlan = (planId) => {
-  setProductsData(prev => ({
+  setProductsData((prev) => ({
     ...prev,
-    plans: prev.plans.map(plan => ({
+    plans: prev.plans.map((plan) => ({
       ...plan,
-      selected: plan.id === planId,
+      selected:
+        plan.id === planId ? !plan.selected : false,
     })),
   }));
 };
@@ -102,6 +103,7 @@ const handleSelectPlan = (planId) => {
         handleIncrease={handleIncrease}
         handleDecrease={handleDecrease}
         handleSelectVariant={handleSelectVariant}
+        handleSelectPlan={handleSelectPlan} 
       />
 
       <ReviewPanel

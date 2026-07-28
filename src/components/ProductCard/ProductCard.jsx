@@ -70,11 +70,11 @@ const ProductCard = ({
             <div className="flex flex-col items-end font-normal">
               {product.oldPrice && (
                 <span className="line-through text-[#D8392B]">
-                  ${product.oldPrice}
+                   ${product.oldPrice * product.quantity}
                 </span>
               )}
 
-              <span className="text-[#575757]">  {product.price === "FREE" ? "FREE" : `$${product.price}`}</span>
+              <span className="text-[#575757]">  {product.price === 0 ? "FREE" : `$${product.price}`}</span>
             </div>
           </div>
         </div>

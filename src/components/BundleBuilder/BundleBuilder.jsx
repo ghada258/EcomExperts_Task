@@ -16,6 +16,7 @@ const BundleBuilder = ({
   handleIncrease,
   handleDecrease,
   handleSelectVariant,
+  handleSelectPlan
 }) => {
   const selectedCount = productsData.cameras.filter((product) => {
     if (product.variants.length > 0) {
@@ -58,12 +59,15 @@ const BundleBuilder = ({
           onButtonClick={() => handleToggle(3)}
         >
           {productsData.plans.map((plan) => (
+           
             <PlanCard
               key={plan.id}
               plan={plan}
               isSelected={plan.selected}
               onSelect={() => handleSelectPlan(plan.id)}
+               className="p-4 bg-white mx-auto w-[360px] "
             />
+         
           ))}
         </Accordion>
 
