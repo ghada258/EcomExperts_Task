@@ -35,6 +35,7 @@ item,
           count={item.quantity}
           onIncrease={() => onIncrease(item.productId, item.variantIndex)}
           onDecrease={() => onDecrease(item.productId, item.variantIndex)}
+          buttonClass="bg-white"
         />
 
         <div className="flex flex-col items-end">
@@ -45,7 +46,7 @@ item,
           )}
 
           <span className="text-[#4E2FD2] font-semibold">
-            ${item.price}
+             {item.price === "FREE" ? "FREE" : `$${item.price}`}
           </span>
         </div>
 

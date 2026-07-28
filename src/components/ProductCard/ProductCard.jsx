@@ -74,7 +74,7 @@ const ProductCard = ({
                 </span>
               )}
 
-              <span className="text-[#575757]">${product.price}</span>
+              <span className="text-[#575757]">  {product.price === "FREE" ? "FREE" : `$${product.price}`}</span>
             </div>
           </div>
         </div>

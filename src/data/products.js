@@ -3,6 +3,10 @@ import cam2 from "../assets/images/cam_2.svg";
 import cam3 from "../assets/images/cam3.svg";
 import cam4 from "../assets/images/cam4.svg";
 import cam5 from "../assets/images/cam5.svg";
+import sensor1 from "../assets/images/sensor1.svg";
+import sensor2 from "../assets/images/sensor2.svg";
+import wyzeLogo from "../assets/images/plan1.svg";
+import accessories1 from "../assets/images/accessories1.svg";
 import cam1_1 from "../assets/images/Cam1_1.svg";
 import cam1_2 from "../assets/images/Cam1_2.svg";
 import cam1_3 from "../assets/images/Cam1_3.svg";
@@ -130,55 +134,55 @@ export const products = {
 
  sensors: [
     {
-      id: 101,
-      name: "Entry Sensor",
-      description: "Detects doors and windows.",
-      image: null,
-      badge: null,
-      price: 19.99,
-      oldPrice: null,
-      quantity: 1,
-      variants: [],
-    },
-
-    {
-      id: 102,
-      name: "Motion Sensor",
-      description: "Detects movement.",
-      image: null,
-      badge: null,
-      price: 24.99,
-      oldPrice: null,
-      quantity: 0,
-      variants: [],
-    },
+    id: 101,
+    name: "Wyze Sense Motion Sensor",
+    description: "Detects motion instantly and triggers alerts to help protect your home.",
+    image: sensor1,
+    badge: null,
+    price: 59.98,
+    oldPrice: null,
+    selectedVariant: 0,
+    quantity: 0,
+    variants: [],
+  
+  },
+   {
+    id: 102,
+    name: "Wyze Sense Hub (Required)",
+    description: "Connects and manages all Wyze Sense devices.",
+    image: sensor2,
+    badge: null,
+    price: "FREE",
+    oldPrice: 29.92,
+    selectedVariant: 0,
+    quantity: 0,
+    variants: [],
+  },
   ],
 
   accessories: [
     {
-      id: 201,
-      name: "Home Monitoring Hub",
-      description: "The heart of your system.",
-      image: null,
-      badge: null,
-      price: 89.99,
-      oldPrice: null,
-      quantity: 1,
-      variants: [],
-    },
+    id: 102,
+    name: "Wyze MicroSD Card (256GB)",
+    description: "Store more recordings with reliable local storage.",
+    image: accessories1,
+    badge: null,
+    price: 41.96,
+    oldPrice: null,
+    selectedVariant: 0,
+    quantity: 0,
+    variants: [],
+  },
   ],
 
   plans: [
-    {
+   {
       id: 301,
-      name: "Cam Unlimited Pro",
-      description: "Unlimited cloud recording.",
-      image: null,
-      badge: "Recommended",
-      price: 19.99,
-      oldPrice: 29.99,
-      quantity: 1,
-      variants: [],
-    },
-  ],
+      name: "Cam Unlimited",
+      logo: wyzeLogo,
+      monthlyPrice: 9.99,
+      oldMonthlyPrice: 12.99,
+      selected: false,
+  }
+] 
 };

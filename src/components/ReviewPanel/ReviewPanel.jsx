@@ -1,48 +1,55 @@
 import React from "react";
 import ReviewSummary from "../ReviewSummary/ReviewSummary";
 import ReviewSection from "../ReviewSection/ReviewSection";
+import PlanCard from "../PlanCard/PlanCard";
 
-const ReviewPanel = ({
-  productsData,
-  handleIncrease,
-  handleDecrease,
-}) => {
+const ReviewPanel = ({ productsData, handleIncrease, handleDecrease }) => {
+  const getReviewItems = (products) => {
+    return products.flatMap((product) => {
+      if (product.variants.length === 0) {
+        return product.quantity > 0
+          ? [
+              {
+                productId: product.id,
+                variantIndex: null,
+                name: product.name,
+                image: product.image,
+                quantity: product.quantity,
+                price: product.price,
+                oldPrice: product.oldPrice,
+              },
+            ]
+          : [];
+      }
 
- const camersItems = productsData.cameras.flatMap(product => {
-  if (product.variants.length === 0) {
-    return product.quantity > 0
-      ? [{
+      return product.variants
+        .map((variant, variantIndex) => ({
           productId: product.id,
-          variantIndex: null,
+          variantIndex,
           name: product.name,
-          image: product.image,
-          quantity: product.quantity,
+          image: variant.image,
+          color: variant.color,
+          quantity: variant.quantity,
           price: product.price,
           oldPrice: product.oldPrice,
-        }]
-      : [];
-  }
+        }))
+        .filter((item) => item.quantity > 0);
+    });
+  };
 
-  return product.variants
-    .map((variant, variantIndex) => ({
-      productId: product.id,
-      variantIndex,
-      name: product.name,
-      image: variant.image,
-      color: variant.color,
-      quantity: variant.quantity,
-      price: product.price,
-      oldPrice: product.oldPrice,
-    }))
-    .filter(item => item.quantity > 0);
-});
+  const camersItems = getReviewItems(productsData.cameras);
+  const sensorsItems = getReviewItems(productsData.sensors);
+  const accessoriesItems = getReviewItems(productsData.accessories);
+  const selectedPlan = productsData.plans.find(
+  plan => plan.selected
+);
   return (
     <>
       <div className="bg-[#EDF4FF] px-[15px] rounded-[10px] pt-4 w-[399px] ">
         <span className="text-xs text-[#484848] font-medium uppercase">
           review
         </span>
-        <div className="my-5">
+        <div className="my-3">
           <div className="flex flex-col gap-[5px] w-[340px]">
             <span className="text-[22px] text-[#1F1F1F] font-semibold">
               Your security system
@@ -52,33 +59,68 @@ const ReviewPanel = ({
               matters most safe.
             </p>
           </div>
-       {camersItems.length > 0 && (
-  <>
-     <hr className="my-2 border-[#CED6DE]" />
-    <ReviewSection
-      title="Cameras"
-      reviewItems={camersItems}
-      onIncrease={handleIncrease}
-      onDecrease={handleDecrease}
-    />
- 
-  </>
-)}
+          {camersItems.length > 0 && (
+            <>
+              <hr className="my-2 border-[#CED6DE]" />
+             <ReviewSection
+                title="Cameras"
+                reviewItems={camersItems}
+                onIncrease={(productId, variantIndex) =>
+                  handleIncrease("cameras", productId, variantIndex)
+                }
+                onDecrease={(productId, variantIndex) =>
+                  handleDecrease("cameras", productId, variantIndex)
+                }
+              />
+            </>
+          )}
 
-{/* {sensorsItems.length > 0 && (
-  <>
-    <ReviewSection
-      title="Sensors"
-      reviewItems={sensorsItems}
-      onIncrease={handleIncrease}
-      onDecrease={handleDecrease}
-    />
-  </>
-)} */}
+          {sensorsItems.length > 0 && (
+            <>
+              <hr className="my-2 border-[#CED6DE]" />
+               <ReviewSection
+                title="Sensors"
+                reviewItems={sensorsItems}
+                onIncrease={(productId, variantIndex) =>
+                  handleIncrease("sensors", productId, variantIndex)
+                }
+                onDecrease={(productId, variantIndex) =>
+                  handleDecrease("sensors", productId, variantIndex)
+                }
+              />
+            </>
+          )}
+            {accessoriesItems.length > 0 && (
+            <>
+              <hr className="my-2 border-[#CED6DE]" />
+               <ReviewSection
+                title="Accessories"
+                reviewItems={accessoriesItems}
+                onIncrease={(productId, variantIndex) =>
+                  handleIncrease("accessories", productId, variantIndex)
+                }
+                onDecrease={(productId, variantIndex) =>
+                  handleDecrease("accessories", productId, variantIndex)
+                }
+              />
+            </>
+          )}
+        {selectedPlan && (
+        <>
+          <hr className="my-2 border-[#CED6DE]" />
+
+          <div className="flex flex-col gap-3">
+            <span className="text-xs uppercase font-medium text-[#6F7882]">
+              Plan
+            </span>
+
+            <PlanCard plan={selectedPlan} />
+          </div>
+        </>
+      )}
 
           {/* <ReviewSummary /> */}
         </div>
-    
       </div>
     </>
   );
