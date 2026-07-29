@@ -1,16 +1,109 @@
-# React + Vite
+# EcomExperts Frontend Take-Home Task
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+A responsive **Bundle Builder** application built with **React**, **Vite**, and **Tailwind CSS**. The application allows users to build a custom security system, review their selections in real time, and save their configuration for future visits using `localStorage`.
 
-Currently, two official plugins are available:
+##  Live Features
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+* Multi-step bundle builder
+* Live review panel with pricing updates
+* Product quantity controls
+* Product variant selection
+* Responsive design matching the provided Figma
+* Save system configuration using `localStorage`
+* Restore saved configuration after page reload or future visits
+* Checkout confirmation modal (prototype placeholder)
 
-## React Compiler
+---
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Tech Stack
 
-## Expanding the Oxlint configuration
+* React
+* Vite
+* Tailwind CSS
+* JavaScript (ES6+)
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and Oxlint's TypeScript related rules in your project.
+---
+
+
+##  Installation
+
+Clone the repository:
+
+```bash
+git clone https://github.com/ghada258/EcomExperts_Task.git
+```
+
+Navigate to the project folder:
+
+```bash
+cd EcomExperts_Task
+```
+
+Install dependencies:
+
+```bash
+npm install
+```
+
+Start the development server:
+
+```bash
+npm run dev
+```
+
+Build for production:
+
+```bash
+npm run build
+```
+
+Preview the production build:
+
+```bash
+npm run preview
+```
+
+---
+
+##  Persistence
+
+The **"Save my system for later"** feature stores the current bundle configuration in **localStorage**. Reloading the page or revisiting the application restores the saved configuration automatically.
+
+---
+
+##  Design Decisions
+
+* Used **React functional components** with reusable component architecture.
+* Stored product data in a local JSON-like data file for simplicity.
+* Used **Tailwind CSS** for responsive styling and rapid UI development.
+* Managed application state with React hooks.
+* Implemented reusable components for products, plans, quantity controls, and review summary.
+
+---
+
+##  Tradeoffs
+
+* Product data is stored locally instead of using a backend API.
+* Checkout is implemented as a simple confirmation modal since the task specifies it as a prototype placeholder.
+
+---
+
+##  Completed Requirements
+
+* Responsive layout
+* Multi-step accordion builder
+* Live review panel
+* Quantity controls
+* Variant selection
+* Dynamic pricing
+* Save & restore system using localStorage
+* Checkout placeholder
+* Clean component structure
+
+---
+
+## Repository
+
+GitHub Repository:
+
+https://github.com/ghada258/EcomExperts_Task
