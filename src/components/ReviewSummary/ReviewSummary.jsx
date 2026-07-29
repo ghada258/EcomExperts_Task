@@ -51,7 +51,7 @@ const ReviewSummary = ({ productsData }) => {
 
   return (
     <div className="flex flex-col gap-2 justify-center">   
-      <div className="flex flex-col gap-4 lg:flex-row lg:gap-0 justify-between items-center">
+      <div className="flex flex-row gap-0 md:flex-col md:gap-4 lg:flex-row lg:gap-0 justify-between items-center">
         <div className="flex items-center">
           <img src={shippingBadge} className="w-[131px] h-[131px] lg:w-[78px] lg:h-[78px]  " />
            <div className="hidden md:block pl-4 lg:hidden ">
@@ -61,7 +61,7 @@ const ReviewSummary = ({ productsData }) => {
 
         </div>
 
-        <div className="flex w-full lg:flex-col items-center justify-between lg:items-end">
+        <div className="flex flex-col items-end md:flex-row w-full lg:flex-col md:items-center justify-between lg:items-end">
           <div className="bg-[#4E2FD2] py-[5px] px-2 rounded-[3px]">
             <p className="font-medium text-white text-xs">
               As low as $19.19/mo

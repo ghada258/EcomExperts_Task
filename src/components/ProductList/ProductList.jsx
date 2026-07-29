@@ -9,7 +9,7 @@ const ProductList = ({
   handleSelectVariant,
 }) => {
   return (
-    <div className="grid grid-cols-5 lg:grid-cols-2 items-center justify-center gap-2 lg:gap-4 ">
+    <div className="grid grid-cols-1 md:grid-cols-5  lg:grid-cols-2 items-stretch justify-center gap-2 lg:gap-4 ">
       {products.map((product, index) => {
         const isLastOdd =
           products.length % 2 !== 0 && index === products.length - 1;
@@ -22,12 +22,13 @@ const ProductList = ({
         return (
           <div
             key={product.id}
-            className={
-              isLastOdd
-                ? "col-span-2 flex h-full justify-center"
-                : "h-full"
-            }
+                  className={
+                    isLastOdd
+                      ? "lg:col-span-2 lg:flex lg:justify-center h-full"
+                      : "h-full w-full"
+                  }
           >
+            <div className={isLastOdd ? "lg:w-[50%] h-full" : "h-full w-full"}>
             <ProductCard
               product={product}
               isSelected={isSelected}
@@ -41,6 +42,7 @@ const ProductList = ({
                 handleSelectVariant(section, product.id, index)
               }
             />
+            </div>
           </div>
         );
       })}

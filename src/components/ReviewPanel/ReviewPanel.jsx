@@ -47,14 +47,14 @@ const ReviewPanel = ({ productsData, handleIncrease, handleDecrease }) => {
 );
   return (
     <>
-      <div className="bg-[#EDF4FF] p-8 gap-[52px] lg:gap-0 grid grid-cols-2 lg:grid-cols-1 rounded-[10px] lg:p-4 ">
+      <div className="bg-[#EDF4FF] p-4 md:p-8 gap-0 md:gap-[52px] lg:gap-0 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-1 md:rounded-[10px] lg:p-4 ">
 
       <div>
-        <span className="hidden lg:block text-xs text-[#484848] font-medium uppercase">
+        <span className=" md:hidden lg:block text-xs text-[#484848] font-medium uppercase">
           review
         </span>
        
-          <div className="flex flex-col lg:pt-5 gap-[5px] w-[340px]">
+          <div className="flex pt-5 md:pt-0 flex-col lg:pt-5 gap-[5px] w-[340px]">
             <span className="text-[22px] text-[#1F1F1F] font-semibold">
               Your security system
             </span>

@@ -175,14 +175,30 @@ export const products = {
   },
   ],
 
-  plans: [
-   {
-      id: 301,
-      name: "Cam Unlimited",
-      logo: wyzeLogo,
-      price: 9.99,
-      oldPrice: 12.99,
-      selected: true,
-  }
-] 
+ plans: [
+  {
+    id: 301,
+    name: "Cam Unlimited",
+    logo: wyzeLogo,
+    price: 9.99,
+    oldPrice: 12.99,
+    selected: true,
+  },
+  {
+    id: 302,
+    name: "Cam Plus",
+    logo: wyzeLogo,
+    price: 4.99,
+    oldPrice: 6.99,
+    selected: false,
+  },
+  {
+    id: 303,
+    name: "Cam Lite",
+    logo: wyzeLogo,
+    price: 2.99,
+    oldPrice: 3.99,
+    selected: false,
+  },
+]
 };

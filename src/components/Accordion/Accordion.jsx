@@ -15,7 +15,7 @@ const Accordion = ({
 }) => {
   return (
     <div
-      className={`pt-4 ${
+      className={`${
         isOpen ? "bg-[#EDF4FF] rounded-[10px] mt-1" : "bg-white "
       }`}
     >
@@ -28,7 +28,7 @@ const Accordion = ({
             isOpen ? "border-0" : " border-b border-[#1F1F1F] "
           }`}
         >
-          <div className="flex border-b pb-[5px] items-start">
+          <div className="flex border-b pt-4 pb-[5px] items-start">
             <p className="text-xs text-[#484848] font-medium px-[15px] uppercase">
               Step {step} of 4
             </p>
@@ -44,10 +44,13 @@ const Accordion = ({
 
             <div className="flex items-center gap-2">
               {isOpen && (
-                <span className="text-[#4E2FD2] font-medium">
+                <span className="hidden md:block text-[#4E2FD2] font-medium">
                   {selectedCount} selected
                 </span>
               )}
+               <span className="block md:hidden text-[#4E2FD2] font-medium">
+                  {selectedCount} selected
+                </span>
 
               <span>
                 {isOpen ? (

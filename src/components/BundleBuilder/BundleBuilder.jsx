@@ -18,13 +18,20 @@ const BundleBuilder = ({
   handleSelectVariant,
   handleSelectPlan
 }) => {
-  const selectedCount = productsData.cameras.filter((product) => {
-    if (product.variants.length > 0) {
-      return product.variants.some((v) => v.quantity > 0);
+
+const getSelectedCount = (items) => {
+  return items.filter((item) => {
+    if ("selected" in item) {
+      return item.selected;
     }
 
-    return product.quantity > 0;
+    if (item.variants?.length > 0) {
+      return item.variants.some((v) => v.quantity > 0);
+    }
+
+    return item.quantity > 0;
   }).length;
+};
 
   return (
     <>
@@ -35,7 +42,7 @@ const BundleBuilder = ({
           icon={<img src={Camera} alt="Camera" className="w-6.5 h-6.5" />}
           isOpen={openStep === 1}
           onToggle={() => handleToggle(1)}
-          selectedCount={selectedCount}
+          selectedCount={getSelectedCount(productsData.cameras)}
           buttonText="Next: Choose your plan"
           onButtonClick={() => handleToggle(2)}
         >
@@ -54,21 +61,21 @@ const BundleBuilder = ({
           icon={<img src={Plan} alt="Plan" className="w-6.5 h-6.5" />}
           isOpen={openStep === 2}
           onToggle={() => handleToggle(2)}
-          selectedCount={selectedCount}
+          selectedCount={getSelectedCount(productsData.plans)}
           buttonText="Next: Choose your sensor"
           onButtonClick={() => handleToggle(3)}
         >
-          {productsData.plans.map((plan) => (
-           
-            <PlanCard
-              key={plan.id}
-              plan={plan}
-              isSelected={plan.selected}
-              onSelect={() => handleSelectPlan(plan.id)}
-               className="p-4 bg-white mx-auto w-[360px] "
-            />
-         
-          ))}
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-2">
+        {productsData.plans.map((plan) => (
+          <PlanCard
+            key={plan.id}
+            plan={plan}
+            isSelected={plan.selected}
+            onSelect={() => handleSelectPlan(plan.id)}
+            className="p-4 bg-white"
+          />
+        ))}
+      </div>
         </Accordion>
 
         <Accordion
@@ -77,7 +84,7 @@ const BundleBuilder = ({
           icon={<img src={Sensor} alt="Sensor" className="w-6.5 h-6.5" />}
           isOpen={openStep === 3}
           onToggle={() => handleToggle(3)}
-          selectedCount={selectedCount}
+          selectedCount={getSelectedCount(productsData.sensors)}
           buttonText="Next: Choose your extra protection"
           onButtonClick={() => handleToggle(4)}
         >
@@ -102,7 +109,7 @@ const BundleBuilder = ({
           }
           isOpen={openStep === 4}
           onToggle={() => handleToggle(4)}
-          selectedCount={selectedCount}
+          selectedCount={getSelectedCount(productsData.accessories)}
           buttonText="Review your bundle"
           onButtonClick={() => handleToggle(2)}
         >

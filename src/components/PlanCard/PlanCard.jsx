@@ -12,30 +12,30 @@ const PlanCard = ({ plan, isSelected, onSelect , className = "" }) => {
           : "border-transparent"
       }`}
     >
-      <div className="flex justify-between items-center">
-        <div className='flex items-center gap-1'>
-          <img src={plan.logo} alt={plan.name} className="w-5 h-6" />
-          <h3 className="font-bold">
-            <span className="text-black">
-              {plan.name.split(" ")[0]}
-            </span>{" "}
-            <span className="text-[#4E2FD2]">
-              {plan.name.split(" ").slice(1).join(" ")}
-            </span>
-          </h3>
-        </div>
+    <div className="flex justify-between gap-3">
+  <div className="flex items-center gap-2">
+    <img src={plan.logo} alt={plan.name} className="w-5 h-6" />
 
-        <div className="text-right">
-          <span className="block line-through text-[#6F7882] font-medium text-[14px]">
-            ${plan.oldPrice}/mo
-          </span>
+    <h3 className="font-bold">
+      <span className="text-black">
+        {plan.name.split(" ")[0]}
+      </span>{" "}
+      <span className="text-[#4E2FD2]">
+        {plan.name.split(" ").slice(1).join(" ")}
+      </span>
+    </h3>
+  </div>
 
-          <span className="text-[#4E2FD2] text-[14px] font-semibold">
-            ${plan.price}/mo
-            
-          </span>
-        </div>
-      </div>
+  <div className="text-left lg:text-right">
+    <span className="block line-through text-[#6F7882] font-medium text-[14px]">
+      ${plan.oldPrice}/mo
+    </span>
+
+    <span className="text-[#4E2FD2] text-[14px] font-semibold">
+      ${plan.price}/mo
+    </span>
+  </div>
+</div>
     </div>
   )
 }
