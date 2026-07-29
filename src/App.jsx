@@ -21,7 +21,16 @@ function App() {
 
     return () => window.removeEventListener("resize", handleResize);
   }, []);
-  const [productsData, setProductsData] = useState(products);
+  
+  const [productsData, setProductsData] = useState(() => {
+    const savedSystem = localStorage.getItem("bundle-builder-system");
+
+    if (savedSystem) {
+      return JSON.parse(savedSystem);
+    }
+
+    return products;
+  });
 
   const handleToggle = (step) => {
     setOpenStep((prev) => (prev === step ? null : step));
@@ -110,7 +119,7 @@ function App() {
   return (
     <main className=" mx-0 md:mx-10 md:my-12 grid grid-cols-1 lg:grid-cols-3 lg:mx-30 md:gap-8 items-start">
       <div className="lg:col-span-2">
-        <span className="block text-center  font-bold text-[32px] text-[#1F1F1F] my-6 lg:hidden">
+        <span className="block text-center  font-bold text-[32px] text-[#1F1F1F] my-6 md:hidden">
           Let’s get started!
         </span>
         <BundleBuilder

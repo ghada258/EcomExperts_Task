@@ -1,7 +1,32 @@
-import React from "react";
+import React, { useState } from "react";
 import shippingBadge from "../../assets/images/shippingBadge.svg";
+import CheckoutModal from "../CheckoutModal/CheckoutModal";
 
-const ReviewSummary = ({ productsData }) => {
+const ReviewSummary = ({ productsData, isOpen, onClose }) => {
+  const [modalData, setModalData] = useState({
+    isOpen: false,
+    title: "",
+    message: "",
+  });
+
+  const handleCheckout = () => {
+    setModalData({
+      isOpen: true,
+      title: "Checkout",
+      message:
+        "Your selection has been completed successfully!\nThank you very much for choosing us.",
+    });
+  };
+  const handleSaveSystem = () => {
+    localStorage.setItem("bundle-builder-system", JSON.stringify(productsData));
+
+    setModalData({
+      isOpen: true,
+      title: "System Saved",
+      message:
+        "Your security system has been saved successfully.\nYou can come back anytime and continue where you left off.",
+    });
+  };
   const calculateTotals = () => {
     let total = 0;
     let oldTotal = 0;
@@ -50,15 +75,22 @@ const ReviewSummary = ({ productsData }) => {
   const { total, oldTotal, saving } = calculateTotals();
 
   return (
-    <div className="flex flex-col gap-2 justify-center">   
+    <div className="flex flex-col gap-2 justify-center">
       <div className="flex flex-row gap-0 md:flex-col md:gap-4 lg:flex-row lg:gap-0 justify-between items-center">
         <div className="flex items-center">
-          <img src={shippingBadge} className="w-[131px] h-[131px] lg:w-[78px] lg:h-[78px]  " />
-           <div className="hidden md:block pl-4 lg:hidden ">
-           <span className="text-[#1F1F1F] font-semibold text-sm">30-day hassle-free returns</span>
-           <p className="text-[#1F1F1F] font-normal text-sm pt-2">If you're not totally in love with the product, we will refund you 100%.</p>
-          </div> 
-
+          <img
+            src={shippingBadge}
+            className="w-[131px] h-[131px] lg:w-[78px] lg:h-[78px]  "
+          />
+          <div className="hidden md:block pl-4 lg:hidden ">
+            <span className="text-[#1F1F1F] font-semibold text-sm">
+              30-day hassle-free returns
+            </span>
+            <p className="text-[#1F1F1F] font-normal text-sm pt-2">
+              If you're not totally in love with the product, we will refund you
+              100%.
+            </p>
+          </div>
         </div>
 
         <div className="flex flex-col items-end md:flex-row w-full lg:flex-col md:items-center justify-between lg:items-end">
@@ -84,12 +116,32 @@ const ReviewSummary = ({ productsData }) => {
         <span className="text-[#0AA288] font-semibold text-xs">
           Congrats! You're saving ${saving.toFixed(2)} on your security bundle!
         </span>
-        <button className="text-white font-semibold w-full bg-[#4E2FD2] px-4 py-[13px] cursor-pointer rounded-sm">
+
+        <button
+          onClick={handleCheckout}
+          className="text-white font-semibold w-full bg-[#4E2FD2] px-4 py-[13px] cursor-pointer rounded-sm"
+        >
           Checkout
         </button>
-        <button className="text-[#484848] underline italic cursor-pointer pb-2 ">
+
+        <button
+          onClick={handleSaveSystem}
+          className="text-[#484848] underline italic cursor-pointer pb-2"
+        >
           Save my system for later
         </button>
+        <CheckoutModal
+          isOpen={modalData.isOpen}
+          title={modalData.title}
+          message={modalData.message}
+          onClose={() =>
+            setModalData({
+              isOpen: false,
+              title: "",
+              message: "",
+            })
+          }
+        />
       </div>
     </div>
   );
